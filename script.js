@@ -163,3 +163,29 @@ if (form) {
 
   form.addEventListener('input', (e) => e.target.classList.remove('invalid'));
 }
+
+// Lavori: elenco dei video TOGETHER (data/together.json si aggiorna da solo su GitHub).
+const videoList = document.getElementById('together-videos');
+if (videoList) {
+  fetch('data/together.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((videos) => {
+      for (const v of videos) {
+        const a = document.createElement('a');
+        a.href = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        const img = document.createElement('img');
+        img.src = `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`;
+        img.alt = '';
+        img.loading = 'lazy';
+        const title = document.createElement('span');
+        title.textContent = v.title;
+        a.append(img, title);
+        const li = document.createElement('li');
+        li.append(a);
+        videoList.append(li);
+      }
+    })
+    .catch(() => {});
+}
